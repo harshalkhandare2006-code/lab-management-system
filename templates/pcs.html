@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="refresh" content="10">
+    <title>PCs</title>
+    <style>
+        body { font-family: Arial; text-align: center; }
+
+        .pc {
+            display: inline-block;
+            width: 80px;
+            height: 60px;
+            margin: 5px;
+            color: white;
+            line-height: 60px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .free {
+            background: #28a745; /* green */
+        }
+
+        .occupied {
+            background: red;
+            pointer-events: none; /* disable click */
+            opacity: 0.6;
+        }
+
+        .nav {
+            margin: 20px;
+        }
+
+        .nav a {
+            margin: 10px;
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .legend {
+            margin: 20px;
+        }
+
+        .box {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/labs">Back to Labs</a>
+    <a href="/records">View Records</a>
+</div>
+
+<h2>{{ lab }} - Select PC</h2>
+
+<div class="legend">
+    <span class="box" style="background:green;"></span> Free
+    &nbsp;&nbsp;
+    <span class="box" style="background:red;"></span> Occupied
+</div>
+
+{% for i in range(1, 26) %}
+    {% set pc_name = 'PC-' + '%02d' % i %}
+
+    {% if pc_name in occupied %}
+        <div class="pc occupied">
+            {{ pc_name }}<br>
+            <small>{{ occupied[pc_name] }}</small>
+        </div>
+    {% else %}
+        <a class="pc free" href="/entry/{{ lab }}/{{ pc_name }}">
+            {{ pc_name }}
+        </a>
+    {% endif %}
+{% endfor %}
+
+</body>
+</html>

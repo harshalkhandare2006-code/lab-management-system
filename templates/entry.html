@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Entry</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f2f2f2; }
+        .box {
+            margin: 50px auto;
+            width: 350px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+        }
+        .nav {
+            margin: 20px;
+        }
+        .nav a {
+            margin: 10px;
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/labs">Back to Labs</a>
+    <a href="/records">View Records</a>
+</div>
+
+<div class="box">
+    <h2>Student Entry</h2>
+
+    <form action="/add" method="POST">
+        <input type="hidden" name="lab" value="{{ lab }}">
+        <input type="hidden" name="pc" value="{{ pc }}">
+
+        <input type="text" value="{{ lab }}" readonly>
+        <input type="text" value="{{ pc }}" readonly>
+
+        <input type="text" name="student" placeholder="Enter Student Name" required>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Records</title>
+    <style>
+        body { font-family: Arial; text-align: center; }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 90%;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid black;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        .nav {
+            margin: 20px;
+        }
+        .nav a {
+            margin: 10px;
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .active { color: green; font-weight: bold; }
+        .done { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/labs">Back to Labs</a>
+</div>
+
+<h2>Lab Records</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Lab</th>
+        <th>PC</th>
+        <th>Student</th>
+        <th>Login</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+
+        <td>
+            {% if row[5] == None %}
+                <span class="active">Active</span>
+            {% else %}
+                <span class="done">Completed</span>
+            {% endif %}
+        </td>
+
+        <td>
+            {% if row[5] == None %}
+                <a href="/logout/{{ row[0] }}">Logout</a>
+            {% else %}
+                Done
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
