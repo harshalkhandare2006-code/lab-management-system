@@ -4,13 +4,7 @@ import psycopg2
 app = Flask(__name__)
 
 # Database connection
-conn = psycopg2.connect(
-    dbname="lab_management",
-    user="postgres",
-    password="mean",
-    host="127.0.0.1",
-    port="5432"
-)
+conn = psycopg2.connect("postgresql://lab_user:hiQU64CYGxf9xpOhOPLAZ1pTGPfB3IZu@dpg-d6umd5f5r7bs73ebt30g-a.singapore-postgres.render.com/lab_management_5vym")
 cur = conn.cursor()
 
 # 🔐 LOGIN
