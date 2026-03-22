@@ -2,55 +2,68 @@
 <html>
 <head>
 <meta http-equiv="refresh" content="10">
-    <title>PCs</title>
-    <style>
-        body { font-family: Arial; text-align: center; }
+<title>PCs</title>
 
-        .pc {
-            display: inline-block;
-            width: 80px;
-            height: 60px;
-            margin: 5px;
-            color: white;
-            line-height: 60px;
-            border-radius: 5px;
-            text-decoration: none;
-        }
+<style>
+    body { 
+        font-family: Arial; 
+        text-align: center; 
+    }
 
-        .free {
-            background: #28a745; /* green */
-        }
+    .pc {
+        display: inline-block;
+        width: 100px;
+        height: 80px;
+        margin: 8px;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        padding-top: 10px;
+        font-weight: bold;
+    }
 
-        .occupied {
-            background: red;
-            pointer-events: none; /* disable click */
-            opacity: 0.6;
-        }
+    .free {
+        background: #28a745; /* green */
+    }
 
-        .nav {
-            margin: 20px;
-        }
+    .occupied {
+        background: red;
+        pointer-events: none;
+        opacity: 0.85;
+    }
 
-        .nav a {
-            margin: 10px;
-            padding: 10px 20px;
-            background: black;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
+    .student {
+        display: block;
+        font-size: 11px;
+        font-weight: normal;
+        margin-top: 5px;
+    }
 
-        .legend {
-            margin: 20px;
-        }
+    .nav {
+        margin: 20px;
+    }
 
-        .box {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-        }
-    </style>
+    .nav a {
+        margin: 10px;
+        padding: 10px 20px;
+        background: black;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    .legend {
+        margin: 20px;
+    }
+
+    .box {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+    }
+</style>
 </head>
+
 <body>
 
 <div class="nav">
@@ -71,8 +84,8 @@
 
     {% if pc_name in occupied %}
         <div class="pc occupied">
-            {{ pc_name }}<br>
-            <small>{{ occupied[pc_name] }}</small>
+            {{ pc_name }}
+            <span class="student">{{ occupied[pc_name] }}</span>
         </div>
     {% else %}
         <a class="pc free" href="/entry/{{ lab }}/{{ pc_name }}">

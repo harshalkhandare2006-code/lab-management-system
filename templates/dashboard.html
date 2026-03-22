@@ -3,42 +3,79 @@
 <head>
     <title>Dashboard</title>
     <style>
-        body { font-family: Arial; text-align: center; }
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .nav {
+            margin: 20px;
+        }
+
+        .nav a {
+            margin: 10px;
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .card {
+            display: inline-block;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #007bff;
+            color: white;
+            font-size: 20px;
+        }
+
         table {
             margin: auto;
             border-collapse: collapse;
+            width: 60%;
         }
+
         th, td {
             padding: 10px;
             border: 1px solid black;
         }
+
         th {
-            background: #007bff;
+            background: black;
             color: white;
         }
     </style>
 </head>
 <body>
 
-<h2>Lab Usage Dashboard</h2>
+<div class="nav">
+    <a href="/labs">Labs</a>
+    <a href="/records">Records</a>
+</div>
+
+<h2>Dashboard</h2>
+
+<div class="card">
+    Total Active Users: {{ total }}
+</div>
+
+<h3>Lab-wise Usage</h3>
 
 <table>
-<tr>
-    <th>Lab</th>
-    <th>Active PCs</th>
-</tr>
+    <tr>
+        <th>Lab</th>
+        <th>Active PCs</th>
+    </tr>
 
-{% for row in data %}
-<tr>
-    <td>{{ row[0] }}</td>
-    <td>{{ row[1] }}</td>
-</tr>
-{% endfor %}
-
+    {% for lab in labs %}
+    <tr>
+        <td>{{ lab[0] }}</td>
+        <td>{{ lab[1] }}</td>
+    </tr>
+    {% endfor %}
 </table>
-
-<br><br>
-<a href="/labs">Back to Labs</a>
 
 </body>
 </html>

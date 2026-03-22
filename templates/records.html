@@ -4,22 +4,27 @@
     <title>Records</title>
     <style>
         body { font-family: Arial; text-align: center; }
+
         table {
             margin: auto;
             border-collapse: collapse;
             width: 90%;
         }
+
         th, td {
             padding: 10px;
             border: 1px solid black;
         }
+
         th {
             background: #007bff;
             color: white;
         }
+
         .nav {
             margin: 20px;
         }
+
         .nav a {
             margin: 10px;
             padding: 10px 20px;
@@ -28,6 +33,7 @@
             text-decoration: none;
             border-radius: 5px;
         }
+
         .active { color: green; font-weight: bold; }
         .done { color: red; }
     </style>
@@ -36,6 +42,7 @@
 
 <div class="nav">
     <a href="/labs">Back to Labs</a>
+    <a href="/dashboard">Dashboard</a>
 </div>
 
 <h2>Lab Records</h2>
@@ -46,19 +53,24 @@
         <th>Lab</th>
         <th>PC</th>
         <th>Student</th>
-        <th>Login</th>
+        <th>Roll No</th>
+        <th>Login Time</th>
+        <th>Logout Time</th>
         <th>Status</th>
         <th>Action</th>
     </tr>
 
     {% for row in data %}
     <tr>
-        <td>{{ row[0] }}</td>
-        <td>{{ row[1] }}</td>
-        <td>{{ row[2] }}</td>
-        <td>{{ row[3] }}</td>
-        <td>{{ row[4] }}</td>
+        <td>{{ row[0] }}</td> <!-- ID -->
+        <td>{{ row[1] }}</td> <!-- Lab -->
+        <td>{{ row[2] }}</td> <!-- PC -->
+        <td>{{ row[3] }}</td> <!-- Student Name -->
+        <td>{{ row[6] }}</td> <!-- Roll No (LAST COLUMN in DB) -->
+	<td>{{ row[4].strftime('%Y-%m-%d %H:%M:%S') if row[4] else '' }}</td>
+	<td>{{ row[5].strftime('%Y-%m-%d %H:%M:%S') if row[5] else '' }}</td>
 
+        <!-- Status -->
         <td>
             {% if row[5] == None %}
                 <span class="active">Active</span>
@@ -67,6 +79,7 @@
             {% endif %}
         </td>
 
+        <!-- Action -->
         <td>
             {% if row[5] == None %}
                 <a href="/logout/{{ row[0] }}">Logout</a>
