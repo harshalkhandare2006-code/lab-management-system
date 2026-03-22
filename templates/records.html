@@ -8,7 +8,7 @@
         table {
             margin: auto;
             border-collapse: collapse;
-            width: 90%;
+            width: 95%;
         }
 
         th, td {
@@ -65,14 +65,24 @@
         <td>{{ row[0] }}</td> <!-- ID -->
         <td>{{ row[1] }}</td> <!-- Lab -->
         <td>{{ row[2] }}</td> <!-- PC -->
-        <td>{{ row[3] }}</td> <!-- Student Name -->
-        <td>{{ row[6] }}</td> <!-- Roll No (LAST COLUMN in DB) -->
-	<td>{{ row[4].strftime('%Y-%m-%d %H:%M:%S') if row[4] else '' }}</td>
-	<td>{{ row[5].strftime('%Y-%m-%d %H:%M:%S') if row[5] else '' }}</td>
+        <td>{{ row[3] }}</td> <!-- Student -->
+
+        <!-- ✅ Correct Roll No -->
+        <td>{{ row[4] }}</td>
+
+        <!-- ✅ Login Time -->
+        <td>
+            {{ row[5].strftime('%Y-%m-%d %H:%M:%S') if row[5] else '' }}
+        </td>
+
+        <!-- ✅ Logout Time -->
+        <td>
+            {{ row[6].strftime('%Y-%m-%d %H:%M:%S') if row[6] else '' }}
+        </td>
 
         <!-- Status -->
         <td>
-            {% if row[5] == None %}
+            {% if row[6] == None %}
                 <span class="active">Active</span>
             {% else %}
                 <span class="done">Completed</span>
@@ -81,7 +91,7 @@
 
         <!-- Action -->
         <td>
-            {% if row[5] == None %}
+            {% if row[6] == None %}
                 <a href="/logout/{{ row[0] }}">Logout</a>
             {% else %}
                 Done
